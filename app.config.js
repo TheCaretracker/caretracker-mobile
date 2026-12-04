@@ -7,7 +7,7 @@ export default ({ config }) => {
       ...config.expo,
       name: 'CareTracker',
       slug: 'caretracker',
-      version: '1.6.7',
+      version: '1.6.8',
       web: {
         bundler: 'metro',
       },
@@ -80,7 +80,7 @@ export default ({ config }) => {
       ],
       assetBundlePatterns: ['**/*'],
       ios: {
-        version: '1.6.7',
+        version: '1.6.8',
         buildNumber: '185',
         deploymentTarget: '16.4',
         supportsTablet: true,
