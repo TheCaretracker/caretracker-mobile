@@ -7,7 +7,7 @@ export default ({ config }) => {
       ...config.expo,
       name: 'CareTracker',
       slug: 'caretracker',
-      version: '1.6.8',
+      version: '1.6.9',
       web: {
         bundler: 'metro',
       },
@@ -80,8 +80,8 @@ export default ({ config }) => {
       ],
       assetBundlePatterns: ['**/*'],
       ios: {
-        version: '1.6.8',
-        buildNumber: '185',
+        version: '1.6.9',
+        buildNumber: '186',
         deploymentTarget: '16.4',
         supportsTablet: true,
         googleServicesFile: './creds/GoogleService-Info.plist',

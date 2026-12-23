@@ -1,4 +1,7 @@
+const fs = require('node:fs')
+const path = require('node:path')
 const {
+  withDangerousMod,
   withPlugins,
   withPodfile,
   withProjectBuildGradle,
@@ -111,10 +114,36 @@ const withSentryPhaseNodeBinary = (config) =>
     return cfg
   })
 
+const PRODUCTION_API_URL = 'https://thecaretrackerapp.net'
+const IOS_RELEASE_ENV = `
+if [ "\${CONFIGURATION:-}" = "Release" ] && [ "\${EAS_BUILD:-}" != "true" ]; then
+  export API_URL=${PRODUCTION_API_URL}
+fi
+`
+
+const withIosReleaseApiUrl = (config) =>
+  withDangerousMod(config, [
+    'ios',
+    (cfg) => {
+      const envPath = path.join(
+        cfg.modRequest.platformProjectRoot,
+        '.xcode.env'
+      )
+      const contents = fs.existsSync(envPath)
+        ? fs.readFileSync(envPath, 'utf8')
+        : 'export NODE_BINARY=$(command -v node)\n'
+      if (!contents.includes(IOS_RELEASE_ENV)) {
+        fs.writeFileSync(envPath, contents + IOS_RELEASE_ENV)
+      }
+      return cfg
+    },
+  ])
+
 module.exports = function withNativeBuildFixes(config) {
   return withPlugins(config, [
     withDatePickerHeaderSearchPaths,
     withBranchBuildConfig,
     withSentryPhaseNodeBinary,
+    withIosReleaseApiUrl,
   ])
 }
